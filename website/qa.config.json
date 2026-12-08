@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["ditox-ledger-prefs"],
+  "steps": [
+    {"name": "choose ShuffleNetV1", "actions": [{"click": "[data-model=shufflenet-9]"}], "expect": [{"text": ["#case-verdict", "ShuffleNetV1.*top-10 order identical"]}]},
+    {"name": "compare with the rerun control", "actions": [{"select": ["#case-session", "rerun_default"]}], "expect": [{"text": ["table caption", "rerun"]}]},
+    {"name": "choose another image", "actions": [{"select": ["#case-image", "5"]}], "expect": [{"text": ["#case-verdict", "top-10 order identical"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details:nth-of-type(2) p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 6
+}

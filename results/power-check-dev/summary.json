@@ -1,0 +1,46 @@
+{
+ "slice": "development",
+ "n_images": 100,
+ "models": {
+  "resnet50-caffe2-v1-9": {
+   "n": 100,
+   "top1": {
+    "differ": 0,
+    "tau_below_1": 0,
+    "rate": 0.0
+   },
+   "top5": {
+    "differ": 0,
+    "tau_below_1": 0,
+    "rate": 0.0
+   },
+   "top10": {
+    "differ": 0,
+    "tau_below_1": 0,
+    "rate": 0.0
+   },
+   "initializers_removed_from_inputs": 269,
+   "max_abs_top10_score_diff": 0.0
+  },
+  "shufflenet-9": {
+   "n": 100,
+   "top1": {
+    "differ": 0,
+    "tau_below_1": 0,
+    "rate": 0.0
+   },
+   "top5": {
+    "differ": 0,
+    "tau_below_1": 0,
+    "rate": 0.0
+   },
+   "top10": {
+    "differ": 0,
+    "tau_below_1": 0,
+    "rate": 0.0
+   },
+   "initializers_removed_from_inputs": 281,
+   "max_abs_top10_score_diff": 0.0
+  }
+ }
+}

@@ -1,0 +1,12 @@
+[project]
+name = "ditox-repro-env"
+version = "0.1.0"
+requires-python = "==3.11.*"
+dependencies = [
+  "onnx==1.17.0",
+  "onnxruntime==1.20.1",
+  "onnxoptimizer==0.3.13",
+  "numpy==1.26.4",
+  "pillow==11.1.0",
+  "pytest==8.3.4",
+]

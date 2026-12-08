@@ -1,0 +1,156 @@
+{
+ "pairs": [
+  {
+   "name": "light text on bg",
+   "fg": "#1c1b22",
+   "bg": "#f7f6f2",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on bg",
+   "fg": "#55535e",
+   "bg": "#f7f6f2",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on bg",
+   "fg": "#3700a5",
+   "bg": "#f7f6f2",
+   "kind": "text"
+  },
+  {
+   "name": "light match mark on bg",
+   "fg": "#2f6b3a",
+   "bg": "#f7f6f2",
+   "kind": "text"
+  },
+  {
+   "name": "light chart line on bg",
+   "fg": "#8a8794",
+   "bg": "#f7f6f2",
+   "kind": "ui"
+  },
+  {
+   "name": "light text on surface",
+   "fg": "#1c1b22",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light muted on surface",
+   "fg": "#55535e",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light accent on surface",
+   "fg": "#3700a5",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light match mark on surface",
+   "fg": "#2f6b3a",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light chart line on surface",
+   "fg": "#8a8794",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light button text on accent",
+   "fg": "#f7f6f2",
+   "bg": "#3700a5",
+   "kind": "text"
+  },
+  {
+   "name": "dark text on bg",
+   "fg": "#ecebf0",
+   "bg": "#15141a",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on bg",
+   "fg": "#b3b1bd",
+   "bg": "#15141a",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on bg",
+   "fg": "#b9a6ff",
+   "bg": "#15141a",
+   "kind": "text"
+  },
+  {
+   "name": "dark match mark on bg",
+   "fg": "#8fd19e",
+   "bg": "#15141a",
+   "kind": "text"
+  },
+  {
+   "name": "dark chart line on bg",
+   "fg": "#7d7a88",
+   "bg": "#15141a",
+   "kind": "ui"
+  },
+  {
+   "name": "dark text on surface",
+   "fg": "#ecebf0",
+   "bg": "#1e1d25",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted on surface",
+   "fg": "#b3b1bd",
+   "bg": "#1e1d25",
+   "kind": "text"
+  },
+  {
+   "name": "dark accent on surface",
+   "fg": "#b9a6ff",
+   "bg": "#1e1d25",
+   "kind": "text"
+  },
+  {
+   "name": "dark match mark on surface",
+   "fg": "#8fd19e",
+   "bg": "#1e1d25",
+   "kind": "text"
+  },
+  {
+   "name": "dark chart line on surface",
+   "fg": "#7d7a88",
+   "bg": "#1e1d25",
+   "kind": "ui"
+  },
+  {
+   "name": "dark button text on accent",
+   "fg": "#15141a",
+   "bg": "#b9a6ff",
+   "kind": "text"
+  }
+ ],
+ "tokens": {
+  "light": {
+   "bg": "#f7f6f2",
+   "surface": "#ffffff",
+   "text": "#1c1b22",
+   "muted": "#55535e",
+   "accent": "#3700a5",
+   "line": "#8a8794",
+   "match": "#2f6b3a"
+  },
+  "dark": {
+   "bg": "#15141a",
+   "surface": "#1e1d25",
+   "text": "#ecebf0",
+   "muted": "#b3b1bd",
+   "accent": "#b9a6ff",
+   "line": "#7d7a88",
+   "match": "#8fd19e"
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked uv environment (environment/.venv from uv.lock, no rebuild); python -B, PYTHONDONTWRITEBYTECODE=1, PYTHONPYCACHEPREFIX to an empty temp dir, PYTHONNOUSERSITE=1; new output directory results/extension-rerun-1",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- python3 -c <run_with_receipt wrapper> running: env PYTHONDONTWRITEBYTECODE=1 PYTHONPYCACHEPREFIX=/tmp/study254-nopyc PYTHONNOUSERSITE=1 ./environment/.venv/bin/python -B ./scripts/run_extension.py extension-rerun-1"
+ ],
+ "receipt": "results/receipts/extension-rerun-1.json.gz",
+ "compared": [
+  "models.resnet50-caffe2-v1-9.optimizer_status",
+  "models.resnet50-caffe2-v1-9.ir_in",
+  "models.resnet50-caffe2-v1-9.ir_out",
+  "models.resnet50-caffe2-v1-9.nodes_in",
+  "models.resnet50-caffe2-v1-9.nodes_out",
+  "models.resnet50-caffe2-v1-9.graph_inputs_in",
+  "models.resnet50-caffe2-v1-9.graph_inputs_out",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_1.top1.differ",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_1.top1.tau_below_1",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_1.top5.differ",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_1.top5.tau_below_1",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_1.top10.differ",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_1.top10.tau_below_1",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_default.top1.differ",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_default.top1.tau_below_1",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_default.top5.differ",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_default.top5.tau_below_1",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_default.top10.differ",
+  "models.resnet50-caffe2-v1-9.opt_vs_orig_threads_default.top10.tau_below_1",
+  "models.resnet50-caffe2-v1-9.orig_rerun_threads_default.top1.differ",
+  "models.resnet50-caffe2-v1-9.orig_rerun_threads_default.top1.tau_below_1",
+  "models.resnet50-caffe2-v1-9.orig_rerun_threads_default.top5.differ",
+  "models.resnet50-caffe2-v1-9.orig_rerun_threads_default.top5.tau_below_1",
+  "models.resnet50-caffe2-v1-9.orig_rerun_threads_default.top10.differ",
+  "models.resnet50-caffe2-v1-9.orig_rerun_threads_default.top10.tau_below_1",
+  "models.resnet50-caffe2-v1-9.verdict",
+  "models.shufflenet-9.optimizer_status",
+  "models.shufflenet-9.ir_in",
+  "models.shufflenet-9.ir_out",
+  "models.shufflenet-9.nodes_in",
+  "models.shufflenet-9.nodes_out",
+  "models.shufflenet-9.graph_inputs_in",
+  "models.shufflenet-9.graph_inputs_out",
+  "models.shufflenet-9.opt_vs_orig_threads_1.top1.differ",
+  "models.shufflenet-9.opt_vs_orig_threads_1.top1.tau_below_1",
+  "models.shufflenet-9.opt_vs_orig_threads_1.top5.differ",
+  "models.shufflenet-9.opt_vs_orig_threads_1.top5.tau_below_1",
+  "models.shufflenet-9.opt_vs_orig_threads_1.top10.differ",
+  "models.shufflenet-9.opt_vs_orig_threads_1.top10.tau_below_1",
+  "models.shufflenet-9.opt_vs_orig_threads_default.top1.differ",
+  "models.shufflenet-9.opt_vs_orig_threads_default.top1.tau_below_1",
+  "models.shufflenet-9.opt_vs_orig_threads_default.top5.differ",
+  "models.shufflenet-9.opt_vs_orig_threads_default.top5.tau_below_1",
+  "models.shufflenet-9.opt_vs_orig_threads_default.top10.differ",
+  "models.shufflenet-9.opt_vs_orig_threads_default.top10.tau_below_1",
+  "models.shufflenet-9.orig_rerun_threads_default.top1.differ",
+  "models.shufflenet-9.orig_rerun_threads_default.top1.tau_below_1",
+  "models.shufflenet-9.orig_rerun_threads_default.top5.differ",
+  "models.shufflenet-9.orig_rerun_threads_default.top5.tau_below_1",
+  "models.shufflenet-9.orig_rerun_threads_default.top10.differ",
+  "models.shufflenet-9.orig_rerun_threads_default.top10.tau_below_1",
+  "models.shufflenet-9.verdict",
+  "n_images"
+ ],
+ "excluded_fields": [
+  "models.*.seconds",
+  "progress.jsonl timings"
+ ],
+ "tolerances": {
+  "single-thread counts": "exact",
+  "default-thread counts": "within 2 images per comparison",
+  "verdict": "unchanged",
+  "graph counts": "exact"
+ },
+ "matched": true,
+ "differences": [],
+ "informational": {
+  "rows_jsonl_byte_identical": {
+   "resnet50-caffe2-v1-9": true,
+   "shufflenet-9": true
+  },
+  "rerun_validation": "results/extension-rerun-validation.json"
+ }
+}

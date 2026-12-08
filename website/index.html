@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>DiTOX rank ledger: does the ONNX optimizer change classifier outputs?</title>
+  <meta name="description" content="A check of one DiTOX result: default ONNX optimizer passes against the original graph, top-10 labels compared image by image.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">DiTOX rank ledger</p>
+  </header>
+  <main id="main">
+    <section class="first" aria-labelledby="q">
+      <div class="first-text">
+        <h1 id="q">Does the default ONNX optimizer change what an image classifier ranks in its top 10?</h1>
+        <p class="lede">The DiTOX paper found that it can: for ResNet50-caffe2, the default optimizer passes changed the top-10 label list on 13% of 5500 ImageNet images.</p>
+        <h2 class="small-head">Our check on a different setup: ResNet50-caffe2, default thread count, Apple arm64, Imagenette images</h2>
+        <p class="finding">On this setup the optimized graph kept the original's top-10 list on every image we checked: 0 of 120 lists differ, Wilson 95% interval 0% to 3.10%. The study section below sets out how the setup differs from the paper's.</p>
+        <p class="control">Control beside it: two runs of the unchanged original graph also differed on 0 of 120 images.</p>
+        <p class="action"><a class="button" href="#workbench">Open the case workbench</a></p>
+      </div>
+      <figure class="example" aria-labelledby="example-cap">
+        <div id="example-ledger" class="ledger-host"></div>
+        <figcaption id="example-cap">One saved case, the first image in the cohort: top-10 class indices from the original graph (left) and the optimized graph (right). Each line joins a class to its two ranks.</figcaption>
+      </figure>
+    </section>
+
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded, so the case workbench and the example are empty. The text and chart on this page still hold.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <section class="half" aria-labelledby="paper-h">
+      <h2 id="paper-h">The paper</h2>
+      <h3>What it set out to do</h3>
+      <p>DiTOX (Louloudakis and Rajan) is a differential tester for ONNX graph optimizers. It runs a model before and after optimization on the same inputs and asks whether the outputs still agree. Graph optimizers are meant to be semantics preserving, so any disagreement points to a fault in a pass or in how the runtime executes the rewritten graph.</p>
+      <h3>Its method in plain terms</h3>
+      <p>Take a model from the ONNX Model Hub, apply the optimizer passes, run both graphs on the same images, and compare the ranked label lists at top-1, top-5 and top-10 with Kendall's tau. An image counts as a difference when the two lists are not identical in order.</p>
+      <h3>What we reproduced, and how close we came</h3>
+      <p>We rebuilt the comparison for two of the paper's classifiers, ResNet50-caffe2 and ShuffleNetV1, with the default fuse and eliminate passes. On 100 development images the single-thread baseline found 0 ResNet50-caffe2 top-10 differences (Wilson upper bound 3.7%), so it did not reach the paper's 13% and missed our stated tolerance. The optimizer itself behaved as described: it ran without error, raised the IR version from 3 to 4 on both models, left node counts at 176 and 203, and cut ResNet50-caffe2 graph inputs from 270 to 269 while ShuffleNetV1 stayed at 282.</p>
+    </section>
+
+    <section class="half" aria-labelledby="study-h">
+      <h2 id="study-h">Our study</h2>
+      <h3>The extension: does thread count explain the gap?</h3>
+      <p>The paper's ONNX Runtime used its default thread count. Multi-threaded reductions can change the order of floating point additions, which could reorder close scores. So the sealed test compared original and optimized graphs at the default thread count, with a rerun of the original as a control and a single-thread comparison beside it, on a fresh cohort of 120 images.</p>
+      <h3>ResNet50-caffe2 at the default thread count</h3>
+      <p>0 of 120 top-10 lists differ (Wilson 95% interval 0% to 3.10%). The upper bound of 3.10% is below the precision floor of 3.25% we registered before the run, so the sealed rule gives the verdict "reported rate excluded on this platform". We read this as a difference in setup: the paper ran on x86 CPUs with onnxruntime 1.21.1, ILSVRC2017 inputs and per-model preprocessing; we ran on Apple arm64 with onnxruntime 1.20.1 and Imagenette images with one shared preprocessing.</p>
+      <h3>ResNet50-caffe2 controls: rerun and single thread</h3>
+      <p>The rerun of the original at the default thread count differed on 0 of 120 images; the single-thread comparison of original against optimized also gave 0 of 120.</p>
+      <h3>ShuffleNetV1, all three comparisons</h3>
+      <p>0 of 120 at top-10. The paper reports 1%, which is below our 3.10% upper bound, so this model is inconclusive: 120 images cannot tell 0% from 1%.</p>
+      <h3>Both models, top-1 and top-5</h3>
+      <p>Top-1 and top-5 lists differed on 0 of 120 images in all three comparisons for both models.</p>
+      <h3>Both models, score shifts</h3>
+      <p>The largest shift in a shared top-10 score of any session against the single-thread original was 2.92e-06 for ResNet50-caffe2 and 3.16e-06 for ShuffleNetV1, too small to swap any two labels on these images.</p>
+    </section>
+
+    <section class="chart-section" aria-labelledby="chart-h">
+      <h2 id="chart-h">Top-10 difference rate per comparison, 120 Imagenette images, against the paper's reported rate</h2>
+      <figure class="chart">
+        <div class="scroll-region" tabindex="0" role="region" aria-label="Interval chart, scrolls sideways on narrow screens">
+          <svg viewBox="0 0 640 290" width="640" height="300" role="img" aria-labelledby="chart-title chart-desc">
+            <title id="chart-title">Wilson 95% intervals of the top-10 difference rate</title>
+            <desc id="chart-desc">Six comparisons, three per model. Every one measured 0 of 120, interval 0% to 3.10%. The paper's ResNet50-caffe2 rate of 13% lies outside the intervals and above the 3.25% floor; the ShuffleNetV1 rate of 1% lies inside them.</desc>
+            <g class="axis">
+              <line x1="290" y1="250" x2="630" y2="250"/>
+              <line x1="290" y1="246" x2="290" y2="254"/><text x="290" y="272" text-anchor="middle">0%</text>
+              <line x1="315" y1="246" x2="315" y2="254"/><text x="315" y="272" text-anchor="middle">1%</text>
+              <line x1="372" y1="246" x2="372" y2="254"/><text x="378" y="272" text-anchor="start">3.25%</text>
+              <line x1="620" y1="246" x2="620" y2="254"/><text x="620" y="272" text-anchor="middle">13%</text>
+            </g>
+            <line class="floor" x1="372" y1="20" x2="372" y2="250"/>
+            <text class="floor-label" x="376" y="32">registered floor</text>
+            <g class="rows">
+              <text x="4" y="54">ResNet50, optimized, default threads</text>
+              <line class="ci primary" x1="290" y1="50" x2="369" y2="50"/>
+              <circle class="pt primary" cx="290" cy="50" r="5"/>
+              <text x="4" y="84">ResNet50, original rerun</text>
+              <line class="ci" x1="290" y1="80" x2="369" y2="80"/>
+              <circle class="pt" cx="290" cy="80" r="4"/>
+              <text x="4" y="114">ResNet50, optimized, one thread</text>
+              <line class="ci" x1="290" y1="110" x2="369" y2="110"/>
+              <circle class="pt" cx="290" cy="110" r="4"/>
+              <text x="4" y="164">ShuffleNet, optimized, default threads</text>
+              <line class="ci" x1="290" y1="160" x2="369" y2="160"/>
+              <circle class="pt" cx="290" cy="160" r="4"/>
+              <text x="4" y="194">ShuffleNet, original rerun</text>
+              <line class="ci" x1="290" y1="190" x2="369" y2="190"/>
+              <circle class="pt" cx="290" cy="190" r="4"/>
+              <text x="4" y="224">ShuffleNet, optimized, one thread</text>
+              <line class="ci" x1="290" y1="220" x2="369" y2="220"/>
+              <circle class="pt" cx="290" cy="220" r="4"/>
+              <path class="paper" d="M620 42 l6 8 l-6 8 l-6 -8 z"/>
+              <text class="paper-label" x="616" y="76" text-anchor="end">paper, 13%</text>
+              <path class="paper" d="M315 152 l6 8 l-6 8 l-6 -8 z"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Dots are the measured rate (0 of 120 everywhere); bars run to the Wilson 95% upper bound of 3.10%. Diamonds mark the rates the paper reports for the same model: 13% for ResNet50-caffe2 and 1% for ShuffleNetV1. The dashed line is the 3.25% floor we registered before the run.</figcaption>
+      </figure>
+    </section>
+
+    <section id="workbench" class="workbench" aria-labelledby="wb-h" tabindex="-1">
+      <h2 id="wb-h">Case workbench: one image, original graph against one other session</h2>
+      <p class="muted">Choose a model and an image from the 120 cohort images, then the session to compare with the single-thread original. The ledger and table come from the saved per-image rows of the sealed run.</p>
+      <div id="app" hidden></div>
+    </section>
+
+    <section class="more" aria-labelledby="more-h">
+      <h2 id="more-h">Methods, limits and evidence</h2>
+      <details>
+        <summary>What the application does</summary>
+        <p>The workbench reads the saved rows of the sealed run. For the chosen image it lays the single-thread original's top-10 list beside the list from the chosen session, marks whether the order is identical, and shows each class's two scores and their difference. The download is a JSON record of that comparison with the data hash and claim ids; the checker at <code>website/tools/check_export.py</code> recomputes it from the bundled data and accepts it only if every value matches.</p>
+      </details>
+      <details>
+        <summary>Methods</summary>
+        <p>Both graphs received the identical input tensor for every image. Models: ResNet50-caffe2 and ShuffleNetV1 from the ONNX Model Hub, opset 9. Optimizer: onnxoptimizer 0.3.13 default passes. Runtime: onnxruntime 1.20.1 on CPU, onnx 1.17.0. A difference is any change in the order of the top-k list. Intervals are Wilson 95% intervals on the count of differing images. The protocol, including the precision floor and decision rule, was sealed before the extension ran.</p>
+      </details>
+      <details>
+        <summary>Limits</summary>
+        <ul>
+          <li>One machine type (Apple arm64), one onnxruntime version, two of the paper's classifiers.</li>
+          <li>Imagenette is a 10-class subset of ImageNet. Images near a class boundary in the full set may be rarer here, which could hide differences that ILSVRC2017 would show.</li>
+          <li>Our preprocessing is shared by both models and does not copy the paper's per-model preprocessing. Both arms of every comparison got the same tensor, so this changes the inputs, not the comparison.</li>
+          <li>120 images cannot resolve rates near 1%.</li>
+          <li>Not run: an x86 CPU with onnxruntime 1.21.1, ILSVRC2017 inputs with per-model preprocessing, and the paper's other 11 Table 3 classifiers.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Evidence and checks</summary>
+        <p>A separately implemented validator recomputed every count and the verdict from the saved rows and rejected 6 of 6 planted corruptions. A clean rerun matched the sealed run on 53 of 53 compared fields, with byte-identical per-image rows. The page shows class indices, scores and image file names only; there is no model-generated or scraped text on it, so nothing needed redaction.</p>
+      </details>
+      <details>
+        <summary>Sources and licenses</summary>
+        <ul>
+          <li>DiTOX paper, Louloudakis and Rajan, <a href="https://arxiv.org/abs/2505.01892">arXiv 2505.01892</a> (v5).</li>
+          <li>DiTOX code, <a href="https://github.com/luludak/DiTOX">github.com/luludak/DiTOX</a>, Apache License 2.0.</li>
+          <li>ONNX Optimizer, <a href="https://github.com/onnx/optimizer">github.com/onnx/optimizer</a>, Apache License 2.0.</li>
+          <li>Models from the <a href="https://github.com/onnx/models">ONNX Model Hub</a>, Apache License 2.0.</li>
+          <li>Images: Imagenette, <a href="https://github.com/fastai/imagenette">github.com/fastai/imagenette</a>, a subset of ImageNet. No images are bundled with this page; only their file names.</li>
+          <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of DiTOX (Louloudakis and Rajan); not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

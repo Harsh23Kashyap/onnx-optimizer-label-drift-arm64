@@ -1,0 +1,8 @@
+{"model": "resnet50-caffe2-v1-9", "done": 1, "of": 100, "s": 0.5}
+{"model": "resnet50-caffe2-v1-9", "done": 26, "of": 100, "s": 9.2}
+{"model": "resnet50-caffe2-v1-9", "done": 51, "of": 100, "s": 17.8}
+{"model": "resnet50-caffe2-v1-9", "done": 76, "of": 100, "s": 26.7}
+{"model": "shufflenet-9", "done": 1, "of": 100, "s": 0.0}
+{"model": "shufflenet-9", "done": 26, "of": 100, "s": 0.6}
+{"model": "shufflenet-9", "done": 51, "of": 100, "s": 1.2}
+{"model": "shufflenet-9", "done": 76, "of": 100, "s": 1.8}

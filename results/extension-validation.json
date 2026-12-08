@@ -1,0 +1,487 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension-run-1/summary.json": "586a265e2a564d41a2a59a9bb480f0da98bf87e75bd960b3adb2936acc3dceae",
+  "results/extension-run-1/resnet50-caffe2-v1-9.rows.jsonl": "0fc31bbb47394eda182b8c2e31038f71aa42aaf1fadb747813765b0ef6f3a770",
+  "results/extension-run-1/shufflenet-9.rows.jsonl": "87b81133970f17ba1a1f1b51110b9111ba39e240e19e8f1f2882aeb2aa4e2afd"
+ },
+ "model_sha256": {
+  "resnet50-caffe2-v1-9": "822daa93e11ecd505f282eb16e02d7fa6d7a88a4db0c9f832320798e508ba0dd",
+  "shufflenet-9": "3642c54024f09d35236f325df9822e772596c394cd90fd8e98ca1d2eba309e6f"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "image count matches the cached set (3925)",
+   "ok": true,
+   "detail": "3925 images"
+  },
+  {
+   "name": "cohort disjoint from development slice",
+   "ok": true,
+   "detail": "0 shared"
+  },
+  {
+   "name": "summary n_images and seed",
+   "ok": true,
+   "detail": "n=120 seed=254"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: rows follow the cohort rule in order",
+   "ok": true,
+   "detail": "0 positions differ, 120 rows"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: no row from the development slice",
+   "ok": true,
+   "detail": "0 dev images"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: no duplicate images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: ten distinct labels in 0..999 per variant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: scores are probabilities in descending order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: shared-label score drift against orig_t1 at most 0.0001",
+   "ok": true,
+   "detail": "max 2.92e-06"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_default top1 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_default top1 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_default top5 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_default top5 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_default top10 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_default top10 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: orig_rerun_threads_default top1 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: orig_rerun_threads_default top1 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: orig_rerun_threads_default top5 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: orig_rerun_threads_default top5 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: orig_rerun_threads_default top10 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: orig_rerun_threads_default top10 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_1 top1 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_1 top1 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_1 top5 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_1 top5 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_1 top10 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: opt_vs_orig_threads_1 top10 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: verdict matches the coded decision rule",
+   "ok": true,
+   "detail": "reported rate excluded on this platform (upper bound below a quarter of it)"
+  },
+  {
+   "name": "resnet50-caffe2-v1-9: optimizer ok and graph counts recorded",
+   "ok": true,
+   "detail": "IR 3 to 4, inputs 270 to 269"
+  },
+  {
+   "name": "shufflenet-9: rows follow the cohort rule in order",
+   "ok": true,
+   "detail": "0 positions differ, 120 rows"
+  },
+  {
+   "name": "shufflenet-9: no row from the development slice",
+   "ok": true,
+   "detail": "0 dev images"
+  },
+  {
+   "name": "shufflenet-9: no duplicate images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: ten distinct labels in 0..999 per variant",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: scores are probabilities in descending order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: shared-label score drift against orig_t1 at most 0.0001",
+   "ok": true,
+   "detail": "max 3.16e-06"
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_default top1 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_default top1 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_default top5 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_default top5 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_default top10 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_default top10 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: orig_rerun_threads_default top1 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: orig_rerun_threads_default top1 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: orig_rerun_threads_default top5 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: orig_rerun_threads_default top5 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: orig_rerun_threads_default top10 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: orig_rerun_threads_default top10 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_1 top1 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_1 top1 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_1 top5 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_1 top5 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_1 top10 count, tau and Wilson match",
+   "ok": true,
+   "detail": "recomputed 0 differ, 0 tau<1; summary 0, 0"
+  },
+  {
+   "name": "shufflenet-9: opt_vs_orig_threads_1 top10 identity tau<1 equals differ",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "shufflenet-9: verdict matches the coded decision rule",
+   "ok": true,
+   "detail": "inconclusive"
+  },
+  {
+   "name": "shufflenet-9: optimizer ok and graph counts recorded",
+   "ok": true,
+   "detail": "IR 3 to 4, inputs 282 to 282"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two ResNet50 rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: add 0.01 to one opt_tN top-1 score",
+   "rejected": true
+  },
+  {
+   "name": "membership change: replace one cohort image with a development image",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap ranks 9 and 10 of one opt_tN list",
+   "rejected": true
+  },
+  {
+   "name": "summary count change: primary differ plus one",
+   "rejected": true
+  },
+  {
+   "name": "verdict change: ShuffleNet verdict rewritten",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "resnet50-caffe2-v1-9": {
+   "max_score_drift_vs_orig_t1": 2.9206275939941406e-06,
+   "opt_vs_orig_threads_default": {
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    }
+   },
+   "orig_rerun_threads_default": {
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    }
+   },
+   "opt_vs_orig_threads_1": {
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    }
+   },
+   "verdict": "reported rate excluded on this platform (upper bound below a quarter of it)"
+  },
+  "shufflenet-9": {
+   "max_score_drift_vs_orig_t1": 3.159046173095703e-06,
+   "opt_vs_orig_threads_default": {
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    }
+   },
+   "orig_rerun_threads_default": {
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    }
+   },
+   "opt_vs_orig_threads_1": {
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "wilson95": [
+      0.0,
+      0.031020271055929513
+     ]
+    }
+   },
+   "verdict": "inconclusive"
+  },
+  "primary_endpoint": 0,
+  "primary_wilson95": [
+   0.0,
+   0.031020271055929513
+  ]
+ }
+}

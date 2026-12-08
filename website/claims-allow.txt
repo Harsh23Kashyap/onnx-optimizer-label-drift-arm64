@@ -1,0 +1,8 @@
+# Structural numbers: software versions, license versions, the arXiv identifier and the ONNX opset. None is a result.
+0.3
+1.17
+1.20
+2.0
+2505.01892
+4.0
+9

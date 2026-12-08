@@ -1,0 +1,14 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python ./scripts/run_extension.py",
+ "started": "2026-12-06T00:38:16+0530",
+ "finished": "2026-12-06T00:38:47+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-run-1/summary.json",
+  "results/extension-run-1/resnet50-caffe2-v1-9.rows.jsonl",
+  "results/extension-run-1/shufflenet-9.rows.jsonl",
+  "results/extension-run-1/progress.jsonl"
+ ],
+ "receipts": 1
+}

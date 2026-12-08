@@ -1,0 +1,9 @@
+{
+ "slug": "onnx-optimizer-label-drift-arm64",
+ "institution": "University of Edinburgh",
+ "area": "software testing: ONNX graph optimizer output equivalence",
+ "accent": "#3700a5",
+ "type_pairing": "Gill Sans headings / Charter text / Menlo class indices",
+ "archetype": "rank-ledger split: question and finding up top, paper and study halves, one case workbench",
+ "signature": "paired top-10 rank columns, original graph against optimized graph, one hairline per class joining its two ranks"
+}

@@ -1,0 +1,175 @@
+{
+  "claims": [
+    {
+      "id": "C1",
+      "text": "With the default ONNX Runtime thread count, the default onnxoptimizer passes changed the ResNet50-caffe2 top-10 label list on 0 of 120 images (Wilson 95% interval 0% to 3.10%); the paper reports 13% of 5500 images.",
+      "label": "fresh reproduced",
+      "evidence": [
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/opt_vs_orig_threads_default/top10/differ",
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/opt_vs_orig_threads_default/top10/wilson95/1",
+        "results/extension-validation.json#/recomputed/resnet50-caffe2-v1-9/opt_vs_orig_threads_default/top10",
+        "results/rerun.json#/matched",
+        "BASELINE_FIDELITY.md"
+      ],
+      "display_values": [
+        "0",
+        "120",
+        "95",
+        "0%",
+        "3.10%",
+        "13%",
+        "5500",
+        "10",
+        "50"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "The upper bound of 3.10% is below the registered precision floor of 3.25%, so the sealed decision rule gives the verdict: reported rate excluded on this platform.",
+      "label": "fresh reproduced",
+      "evidence": [
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/verdict",
+        "PROTOCOL.md",
+        "results/freeze.json"
+      ],
+      "display_values": [
+        "3.10%",
+        "3.25%"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "The control, two runs of the original model at the same default threading, differed on 0 of 120 images; the single-thread comparison of original against optimized also gave 0 of 120.",
+      "label": "fresh reproduced",
+      "evidence": [
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/orig_rerun_threads_default/top10/differ",
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/opt_vs_orig_threads_1/top10/differ"
+      ],
+      "display_values": [
+        "0",
+        "120"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "Top-1 and top-5 label lists differed on 0 of 120 images in all three comparisons for both models.",
+      "label": "fresh reproduced",
+      "evidence": [
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/opt_vs_orig_threads_default/top1/differ",
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/opt_vs_orig_threads_default/top5/differ",
+        "results/extension-run-1/summary.json#/models/shufflenet-9/opt_vs_orig_threads_default/top5/differ"
+      ],
+      "display_values": [
+        "1",
+        "5",
+        "0",
+        "120"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "ShuffleNetV1 differed on 0 of 120 images at top-10; the paper reports 1%, below the 3.10% upper bound, so this model is inconclusive.",
+      "label": "fresh reproduced",
+      "evidence": [
+        "results/extension-run-1/summary.json#/models/shufflenet-9/opt_vs_orig_threads_default/top10/differ",
+        "results/extension-run-1/summary.json#/models/shufflenet-9/verdict"
+      ],
+      "display_values": [
+        "0",
+        "120",
+        "1%",
+        "3.10%",
+        "10"
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "The optimizer ran without error, raised the IR version from 3 to 4 on both models, left node counts at 176 and 203, and cut ResNet50-caffe2 graph inputs from 270 to 269 while ShuffleNetV1 stayed at 282.",
+      "label": "fresh reproduced",
+      "evidence": [
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/ir_out",
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/nodes_out",
+        "results/extension-run-1/summary.json#/models/resnet50-caffe2-v1-9/graph_inputs_out",
+        "results/extension-run-1/summary.json#/models/shufflenet-9/nodes_out",
+        "results/extension-run-1/summary.json#/models/shufflenet-9/graph_inputs_out"
+      ],
+      "display_values": [
+        "3",
+        "4",
+        "176",
+        "203",
+        "270",
+        "269",
+        "282"
+      ]
+    },
+    {
+      "id": "C7",
+      "text": "The largest shift in a shared top-10 score of any session against the single-thread original was 2.92e-06 for ResNet50-caffe2 and 3.16e-06 for ShuffleNetV1.",
+      "label": "separately implemented local validation",
+      "evidence": [
+        "results/extension-validation.json#/recomputed/resnet50-caffe2-v1-9/max_score_drift_vs_orig_t1",
+        "results/extension-validation.json#/recomputed/shufflenet-9/max_score_drift_vs_orig_t1"
+      ],
+      "display_values": [
+        "2.92e-06",
+        "3.16e-06",
+        "10"
+      ]
+    },
+    {
+      "id": "C8",
+      "text": "On 100 development images the single-thread baseline also found 0 ResNet50-caffe2 top-10 differences (Wilson upper bound 3.7%), outside the stated tolerance.",
+      "label": "actual local execution",
+      "evidence": [
+        "results/baseline-dev/summary.json#/models/resnet50-caffe2-v1-9/opt_vs_orig_ort_all/top10/differ",
+        "BASELINE_FIDELITY.md"
+      ],
+      "display_values": [
+        "100",
+        "0",
+        "3.7%",
+        "10"
+      ]
+    },
+    {
+      "id": "C9",
+      "text": "A separately implemented validator recomputed every count and the verdict and rejected 6 of 6 planted corruptions.",
+      "label": "separately implemented local validation",
+      "evidence": [
+        "results/extension-validation.json#/passed",
+        "results/extension-validation.json#/corruption_tests"
+      ],
+      "display_values": [
+        "6"
+      ]
+    },
+    {
+      "id": "C10",
+      "text": "A clean rerun matched the sealed run on 53 of 53 compared fields, with byte-identical per-image rows.",
+      "label": "clean rerun",
+      "evidence": [
+        "results/rerun.json#/matched",
+        "results/rerun.json#/compared"
+      ],
+      "display_values": [
+        "53"
+      ]
+    },
+    {
+      "id": "C11",
+      "text": "Not run: an x86 CPU with onnxruntime 1.21.1, ILSVRC2017 inputs with per-model preprocessing, and the paper's other 11 Table 3 classifiers.",
+      "label": "unrun",
+      "evidence": [
+        "PROTOCOL.md"
+      ],
+      "display_values": [
+        "86",
+        "1.21.1",
+        "2017",
+        "11",
+        "3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+ "slice": "development",
+ "n_images": 100,
+ "models": {
+  "resnet50-caffe2-v1-9": {
+   "model": "resnet50-caffe2-v1-9",
+   "ir_in": 3,
+   "ir_out": 4,
+   "nodes_in": 176,
+   "nodes_out": 176,
+   "graph_inputs_in": 270,
+   "graph_inputs_out": 269,
+   "optimizer_status": "ok",
+   "seconds": 35.4,
+   "opt_vs_orig_ort_all": {
+    "n": 100,
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    }
+   },
+   "opt_vs_orig_ort_none": {
+    "n": 100,
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    }
+   },
+   "orig_all_vs_orig_none": {
+    "n": 100,
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    }
+   }
+  },
+  "shufflenet-9": {
+   "model": "shufflenet-9",
+   "ir_in": 3,
+   "ir_out": 4,
+   "nodes_in": 203,
+   "nodes_out": 203,
+   "graph_inputs_in": 282,
+   "graph_inputs_out": 282,
+   "optimizer_status": "ok",
+   "seconds": 2.3,
+   "opt_vs_orig_ort_all": {
+    "n": 100,
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    }
+   },
+   "opt_vs_orig_ort_none": {
+    "n": 100,
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    }
+   },
+   "orig_all_vs_orig_none": {
+    "n": 100,
+    "top1": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top5": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    },
+    "top10": {
+     "differ": 0,
+     "tau_below_1": 0,
+     "rate": 0.0
+    }
+   }
+  }
+ }
+}

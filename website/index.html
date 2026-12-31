@@ -125,7 +125,7 @@
       <h2 id="more-h">Methods, limits and evidence</h2>
       <details>
         <summary>What the application does</summary>
-        <p>The workbench reads the saved rows of the sealed run. For the chosen image it lays the single-thread original's top-10 list beside the list from the chosen session, marks whether the order is identical, and shows each class's two scores and their difference. The download is a JSON record of that comparison with the data hash and claim ids; the checker at <code>website/tools/check_export.py</code> recomputes it from the bundled data and accepts it only if every value matches.</p>
+        <p>The workbench reads the saved rows of the sealed run. For the chosen image it lays the single-thread original's top-10 list beside the list from the chosen session, marks whether the order is identical, and shows each class's two scores and their difference. The download is a JSON record of that comparison with the data hash and claim ids. <a href="https://github.com/Harsh23Kashyap/onnx-optimizer-label-drift-arm64/blob/main/website/tools/check_export.py">The export checker</a> recomputes it from the bundled data and accepts it only if every value matches.</p>
       </details>
       <details>
         <summary>Methods</summary>

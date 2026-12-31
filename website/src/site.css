@@ -94,3 +94,5 @@ details:last-child { border-bottom: 1px solid var(--hair); }
 summary { cursor: pointer; display: flex; align-items: center; font-size: 1.05rem; }
 footer { padding-top: 2rem; padding-bottom: 3rem; color: var(--muted); font-size: 0.875rem; border-top: 1px solid var(--hair); }
 .finding, .example-note, .case-verdict, .lede, .control { hyphens: manual; }
+
+.controls select { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
